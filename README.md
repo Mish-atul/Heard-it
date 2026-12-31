@@ -64,14 +64,14 @@ You need a Fly.io account, a [Pinecone](https://app.pinecone.io) key and a [Gemi
 
 ```bash
 npm run dev    # http://localhost:8080, with FAKE Pinecone and Gemini
-npm test       # 25 tests, no accounts needed
+npm test       # 28 tests, no accounts needed
 ```
 
 ## What it can't do
 
 - It compares tellings with the first one it heard. It can't know what really happened. Only the fish knows.
 - It can miss a retelling that shares almost no details, and it can be wrong.
-- The front-page demo is judged by the real models, but its answers are kept in memory, so later visitors see the same result without a new call.
+- The front-page demo is judged by the real models, but the model's answers are kept, so later visitors get the same ones at once. Pinecone is still searched live.
 - Listening uses your browser's speech recognition. It isn't in every browser, and most of them send the sound to their maker.
 - This is a public demo. Each visitor's stories are kept apart by a cookie, not a login, so don't tell Gill anything private.
 

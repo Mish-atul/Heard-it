@@ -17,3 +17,5 @@ export const EXAMPLE = { teller: "Uncle Bala", audience: "Arjun", text: "Did I e
 export const upTo = (text, words) => text.split(/\s+/).slice(0, words).join(" ");
 /** One click later, somebody else tries to make the fish his own. */
 export const THIEF = { teller: "Cousin Dev", audience: "Priya", text: "You won't believe what happened to me at the lake. I'm out in this little blue boat with Raju, and I hook a fish, 30 kg easy, and Raju faints." };
+/** Is this text part of the front-page show? Those answers are kept on disk, so they are instant even after a restart. */
+export const showpiece = (text) => [EXAMPLE, THIEF].some((t) => t.text.startsWith(text));

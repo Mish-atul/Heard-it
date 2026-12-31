@@ -26,7 +26,8 @@ export const server = createServer(async (req, res) => {
     if (!allow(room)) return send(429, { error: "Gill has heard enough for today. Come back tomorrow." });
     if (path === "/api/fresh") { spend(room); return send(200, await fresh({ room, ...who, topic: b.topic ? clean(b.topic, 120, "The topic") : null })); }
     const r = await tell({ room, ...who, text, partial: b.partial === true }); if (r.paid) spend(room); return send(200, r);
-  } catch (e) { const outside = /pinecone|gemini|connector|model/i.test(e.message); if (outside) console.error(new Date().toISOString(), e.message); send(outside ? 502 : 400, { error: outside ? "Gill lost his train of thought. Try again in a moment." : e.message }); }
+  } catch (e) { if (e.status === 429) { console.error(new Date().toISOString(), "model limit reached"); return send(429, { error: "Too many stories at once. Gill needs a minute, then tell him again." }); }
+    const outside = /pinecone|gemini|connector|model/i.test(e.message); if (outside) console.error(new Date().toISOString(), e.message); send(outside ? 502 : 400, { error: outside ? "Gill lost his train of thought. Try again in a moment." : e.message }); }
 });
 if (process.argv[1]?.endsWith("server.mjs")) server.listen(Number(process.env.PORT ?? 8080), async () => {
   console.log("Gill is on the wall."); // then have the front-page demo ready, so the first visitor does not wait
