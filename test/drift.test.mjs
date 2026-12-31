@@ -1,0 +1,13 @@
+import test from "node:test"; import assert from "node:assert/strict"; import { forecast, grower, compare, keepReal, numbersIn, sharedWords, sizes } from "../lib/drift.mjs";
+test("reads numbers in digits and words", () => { for (const [t, want] of [["2 kg", [2]], ["Eleven kilos", [11]], ["twenty five men", [25]], ["two hundred and fifty rupees", [250]], ["1,200 rupees", [1200]], ["three lakh", [300000]], ["half an hour", [0.5]], ["one, two, three", [1, 2, 3]], ["no numbers", []]]) assert.deepEqual(numbersIn(t), want, t); });
+test("drops facts the text does not contain", () => { const t = "I caught a fish, maybe 2 kg."; const ok = { key: "w", label: "fish", value: 2, unit: "kg", quote: "maybe 2 kg" };
+  assert.equal(keepReal([ok, { key: "x", quote: "9 kg", value: 9 }, { key: "y", quote: "maybe 2 kg", value: 200 }, { key: "w", quote: "2 kg", value: 2 }], t).length, 1); });
+test("growth is worked out by code, across units", () => { const a = [{ key: "time", label: "fight", value: 10, unit: "minutes", quote: "10 minutes" }], b = [{ key: "time", label: "fight", value: 3, unit: "hours", quote: "3 hours" }]; assert.equal(compare(a, b)[0].times, 18); });
+test("different units are never compared", () => assert.deepEqual(compare([{ key: "s", label: "s", value: 2, unit: "kg", quote: "2 kg" }], [{ key: "s", label: "s", value: 9, unit: "rupees", quote: "9 rupees" }]), []));
+test("counts only meaningful shared words", () => { assert.deepEqual(sharedWords("The cop pushed my dead bike home", "And the inspector pushed my scooter home"), ["pushed", "home"]); assert.deepEqual(sharedWords("the and was with", "the and was with"), []); });
+test("size of a detail in every telling", () => { const f = (value, unit, quote) => ({ facts: value === null ? [] : [{ key: "w", label: "fish", value, unit, quote }] }); assert.deepEqual(sizes([f(2, "kg", "2 kg"), f(null), f(500, "g", "500 g"), f(9, "kilos", "nine kilos")], "w"), [{ quote: "2 kg", times: 1 }, null, { quote: "500 g", times: 0.3 }, { quote: "nine kilos", times: 4.5 }]); });
+test("the forecast is plain arithmetic, and needs a story that grew", () => {
+  const at = (value, unit) => ({ facts: [{ key: "w", label: "the fish", value, unit, quote: `${value} ${unit}` }, { key: "t", label: "the fight", value: value * 100, unit: "minutes", quote: "x" }] });
+  const f = forecast([at(2, "kg"), at(6, "kg"), at(11, "kilos")], "w"); assert.equal(f.quote, "26 kilos"); assert.equal(f.beyond.what, "a lion"); assert.equal(f.beyond.tellings, 4);
+  assert.equal(forecast([at(2, "kg")], "w"), null); assert.equal(forecast([at(9, "kg"), at(2, "kg")], "w"), null); assert.equal(grower([at(2, "kg"), at(6, "kg")]), "w"); assert.equal(grower([at(2, "kg")]), null);
+});

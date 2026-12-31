@@ -1,0 +1,16 @@
+{
+  "name": "heard-it",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A personal agent that knows you've told that story before, and that the fish gets bigger every time.",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node test/dev.mjs",
+    "test": "node --test test/*.test.mjs",
+    "setup": "node setup.mjs",
+    "check": "node check.mjs"
+  },
+  "license": "MIT"
+}

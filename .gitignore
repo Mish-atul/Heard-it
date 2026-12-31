@@ -1,0 +1,9 @@
+node_modules/
+data/
+.env
+*.tar
+# working notes, not part of the app
+PROMPT.md
+TASKS.md
+SUBMISSION.md
+AGENTS.md
