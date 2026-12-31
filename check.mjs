@@ -1,6 +1,7 @@
 // npm run check: asks the REAL Pinecone and Gemini to judge 20 pairs, and prints what they got right.
 // Then it does the same pairs with plain word matching, given the best cut-off we could find for it, to show what Pinecone adds.
-// Run it on the Sprite. It uses its own room and does not touch the demo. About 48 Gemini calls.
+// node check.mjs languages: only the pairs retold in another language.
+// Run it on the Sprite. It uses its own room and does not touch the demo. About 64 Gemini calls.
 import { mkdtempSync } from "node:fs"; import { tmpdir } from "node:os"; import { join } from "node:path"; import { randomBytes } from "node:crypto";
 process.env.DATA_DIR = mkdtempSync(join(tmpdir(), "gill-check-")); const { tell } = await import("./lib/brain.mjs"); const { sharedWords } = await import("./lib/drift.mjs");
 const PAIRS = [ // [first telling, second telling, same event?]
@@ -24,13 +25,26 @@ const PAIRS = [ // [first telling, second telling, same event?]
   ["The cake fell on the floor before the party.", "The cake at my office party had my name spelled wrong.", false],
   ["I missed my flight to Delhi because I slept at the gate.", "I missed my train to Mysuru because the auto broke down.", false],
   ["Our dog learned to open the fridge.", "Our dog ate my homework, really, the whole notebook.", false] ];
-let right = 0, wrongAccusations = 0, missed = 0;
-for (const [a, b, same] of PAIRS) { const room = randomBytes(12).toString("hex"), who = { room, rooms: [room], teller: "Checker", audience: "Tester" };
-  await tell({ ...who, text: a }); await new Promise((r) => setTimeout(r, 4000)); // new vectors take a moment to become searchable
-  const r = await tell({ ...who, text: b }); const said = r.verdict !== "new"; if (said === same) right++; else if (said) wrongAccusations++; else missed++;
-  console.log(said === same ? "ok   " : "WRONG", same ? "same     " : "different", `looked at ${r.looked}`, "|", b.slice(0, 70));
-  await new Promise((r) => setTimeout(r, 8000)); }
-console.log(`\n${right} of ${PAIRS.length} right. ${wrongAccusations} wrong accusations. ${missed} missed.`);
+const LANGUAGES = [ // first told in English, then retold in Hindi, Spanish, French, German or Hinglish
+  ["My scooter ran out of petrol right outside the police station, and an inspector pushed it home for me.", "याद है, पुलिस स्टेशन के ठीक सामने मेरी गाड़ी का तेल खत्म हो गया था? एक इंस्पेक्टर ने धक्का देकर घर तक पहुँचाया।", true],
+  ["A monkey stole my glasses in Shimla and gave them back for a banana.", "En Shimla un mono me quitó las gafas y solo me las devolvió cuando le di un plátano.", true],
+  ["The cake fell on the floor before the party, so we decorated the biscuit tin.", "Le gâteau est tombé par terre avant la fête, alors on a mis du glaçage sur la boîte à biscuits.", true],
+  ["We got locked in the museum overnight and slept next to the dinosaur.", "Wir wurden nachts im Museum eingeschlossen und haben neben dem Dinosaurier geschlafen.", true],
+  ["The parrot learned my phone password and ordered 3 kg of mangoes.", "Hamare tote ne mera phone khol liya aur 3 kilo aam order kar diye.", true],
+  ["My scooter ran out of petrol outside the police station.", "मेरी गाड़ी का टायर दफ्तर के बाहर पंक्चर हो गया और मैं पैदल घर गया।", false],
+  ["A monkey stole my glasses in Shimla.", "Un mono entró en nuestra cocina y se comió las galletas.", false],
+  ["I failed my driving test because I hit the examiner's car.", "J'ai eu mon permis du premier coup, sous une pluie battante.", false] ];
+const pause = (ms) => new Promise((r) => setTimeout(r, ms));
+async function judge(pairs) {
+  let right = 0, wrongAccusations = 0, missed = 0;
+  for (const [a, b, same] of pairs) { const room = randomBytes(12).toString("hex"), who = { room, rooms: [room], teller: "Checker", audience: "Tester" };
+    await tell({ ...who, text: a }); await pause(4000); // new vectors take a moment to become searchable
+    const r = await tell({ ...who, text: b }); const said = r.verdict !== "new"; if (said === same) right++; else if (said) wrongAccusations++; else missed++;
+    console.log(said === same ? "ok   " : "WRONG", same ? "same     " : "different", `looked at ${r.looked}`, "|", b.slice(0, 70)); await pause(8000); } // the free Gemini limit is per minute
+  return `${right} of ${pairs.length} right. ${wrongAccusations} wrong accusations. ${missed} missed.`;
+}
+if (process.argv[2] === "languages") { console.log(`\nOther languages: ${await judge(LANGUAGES)}`); process.exit(); }
+console.log(`\n${await judge(PAIRS)}`); console.log(`\nOther languages: ${await judge(LANGUAGES)}\n`);
 
 const STOLEN = [ // somebody else tells it as their own. [owner, borrower, same event?]
   ["A monkey stole my glasses in Shimla and gave them back for a banana.", "So I'm up in Shimla and this monkey takes MY glasses, and I get them back with a banana. True story.", true],

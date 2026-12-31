@@ -17,5 +17,12 @@ export const EXAMPLE = { teller: "Uncle Bala", audience: "Arjun", text: "Did I e
 export const upTo = (text, words) => text.split(/\s+/).slice(0, words).join(" ");
 /** One click later, somebody else tries to make the fish his own. */
 export const THIEF = { teller: "Cousin Dev", audience: "Priya", text: "You won't believe what happened to me at the lake. I'm out in this little blue boat with Raju, and I hook a fish, 30 kg easy, and Raju faints." };
+/** The same fish, the same uncle, other languages. All of Gill's older tellings are in English. */
+export const LANGUAGES = {
+  hi: { name: "हिन्दी", text: "अरे, झील वाली बात सुनाई थी क्या? मैं और राजू छोटी नीली नाव में थे। 19 किलो की मछली फँसी, 5 घंटे तक खींचती रही। राजू तो बेहोश होकर खाने की टोकरी में गिर गया।" },
+  kn: { name: "ಕನ್ನಡ", text: "ಕೆರೆಯಲ್ಲಿ ನಾನು ಮತ್ತು ರಾಜು ಚಿಕ್ಕ ನೀಲಿ ದೋಣಿಯಲ್ಲಿದ್ದೆವು. 19 ಕೆಜಿ ಮೀನು ಹಿಡಿದೆ, 5 ಗಂಟೆ ಎಳೆದಾಡಿತು. ರಾಜು ಮೂರ್ಛೆ ಹೋದ." },
+  es: { name: "Español", text: "¿Te conté lo del lago? Raju y yo en la barquita azul, y engancho un pez de 19 kg. Cinco horas de pelea. Raju se desmayó encima del picnic." },
+  "hi-Latn": { name: "Hinglish", text: "Arre suno, main aur Raju neeli naav mein the, jheel pe. 19 kg ki machhli pakdi maine, 5 ghante tak ladai chali. Raju toh behosh hoke picnic mein gir gaya." },
+};
 /** Is this text part of the front-page show? Those answers are kept on disk, so they are instant even after a restart. */
-export const showpiece = (text) => [EXAMPLE, THIEF].some((t) => t.text.startsWith(text));
+export const showpiece = (text) => [EXAMPLE, THIEF, ...Object.values(LANGUAGES)].some((t) => t.text.startsWith(text));

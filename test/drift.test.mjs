@@ -11,3 +11,4 @@ test("the forecast is plain arithmetic, and needs a story that grew", () => {
   const f = forecast([at(2, "kg"), at(6, "kg"), at(11, "kilos")], "w"); assert.equal(f.quote, "26 kilos"); assert.equal(f.beyond.what, "a lion"); assert.equal(f.beyond.tellings, 4);
   assert.equal(forecast([at(2, "kg")], "w"), null); assert.equal(forecast([at(9, "kg"), at(2, "kg")], "w"), null); assert.equal(grower([at(2, "kg"), at(6, "kg")]), "w"); assert.equal(grower([at(2, "kg")]), null);
 });
+test("counts words properly in scripts with joined vowel signs", () => { assert.deepEqual(sharedWords("छोटी नीली नाव", "वही नीली नाव"), ["नीली", "नाव"]); });

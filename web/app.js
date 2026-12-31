@@ -6,7 +6,7 @@ const svg = (tag, props = {}, ...kids) => { const e = document.createElementNS("
 const bold = (textContent) => make("b", { textContent });
 const li = (parent, ...bits) => { const e = make("li", {}, ...bits); e.style.animationDelay = `${parent.children.length * 0.18}s`; parent.append(e); return e; };
 const STAMP = { new: "NEW ONE!", heard: "HEARD IT!", safe: "GO ON THEN", stolen: "STOLEN!" };
-let last = null, lastWho = null, loud = true, example = null, thief = null;
+let last = null, lastWho = null, loud = true, example = null, thief = null, languages = {};
 
 async function ask(path, data) {
   const r = await fetch(path, data && { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(data) });
@@ -71,7 +71,7 @@ function finder(r) {
   });
   $("meaning").hidden = !r.meaning; if (!r.meaning) return;
   const { words: n, of } = r.meaning;
-  $("meaning").replaceChildren("🌲 Matched by meaning, not wording. Of the ", bold(String(of)), " words that matter here, ", bold(n === 0 ? "none" : `only ${n}`), n === 1 ? " was" : " were", ` in the closest telling, from ${r.meaning.on}.`);
+  $("meaning").replaceChildren("🌲 Matched by meaning, not wording. Of the ", bold(String(of)), " words that matter here, ", bold(n === 0 ? "not one" : `only ${n}`), n < 2 ? " was" : " were", ` in the closest telling, from ${r.meaning.on}.`);
 }
 const WHY = {
   new: () => "Gill has never heard this one. Now tell it again in different words, and see how far you get.",
@@ -87,7 +87,7 @@ function show(r, who, { quiet = false } = {}) {
   $("drift").replaceChildren(); for (const d of r.drift) li($("drift"), bold(d.label), `: "${d.from}" the first time, now "${d.to}". `, d.times ? bold(d.times > 1 ? `That is ${d.times} times as much!` : "It shrank. Suspicious.") : "");
   $("rows").replaceChildren(); for (const t of r.timeline) li($("rows"), bold(`${t.on}, ${t.by} to ${t.to}`), " ", make("span", { textContent: t.facts.map((f) => f.quote).join(" · ") || "no details worth stitching" }));
   $("proof").replaceChildren(); for (const p of r.proof) li($("proof"), `then: "${p.old}"  /  now: "${p.now}"`); if (!r.proof.length) li($("proof"), "Nothing to prove. It's new.");
-  $("split").hidden = r.verdict === "new" || !r.id; $("steal").hidden = Boolean(r.id); $("share").textContent = "Copy to embarrass someone"; $("butt").hidden = true;
+  $("split").hidden = r.verdict === "new" || !r.id; $("steal").hidden = $("tongues").hidden = Boolean(r.id); $("share").textContent = "Copy to embarrass someone"; $("butt").hidden = true;
 }
 const caught = (r) => `after ${r.words} words.${r.guess ? ` Let me guess: ${r.guess.quote} this time?` : ""}`;
 
@@ -99,22 +99,24 @@ const toGill = () => document.querySelector(".wall").scrollIntoView({ behavior: 
 
 // ---------- Uncle Bala's turn ----------
 // He talks at his own speed. At two points the page really asks Gill whether he knows the story yet.
-$("example").onclick = () => busy($("example"), async () => {
-  const btn = $("example"), words = example.text.split(/\s+/); btn.hidden = true; $("result").hidden = true; $("stamp").hidden = true;
-  $("fish").style.transform = "scale(.86)"; $("uncle").hidden = false; $("bubble").textContent = ""; $("uncle").classList.add("chat"); $("heckle").textContent = "Uncle Bala has the floor…"; toGill();
-  let hit = null; const whole = ask("/api/example"); whole.catch(() => {});
-  for (let i = 0; i < words.length; i++) {
-    $("bubble").append(`${i ? " " : ""}${words[i]}`); await wait(calm ? 0 : 130);
-    if (!hit && example.peeks.includes(i + 1)) {
+async function perform(text, { peeks = [], url, lang = "en" }) {
+  const btn = $("example"), words = text.split(/\s+/); btn.hidden = true; $("result").hidden = true; $("stamp").hidden = true;
+  $("fish").style.transform = "scale(.86)"; $("uncle").hidden = false; $("bubble").textContent = ""; $("bubble").lang = lang; $("uncle").classList.add("chat"); $("heckle").textContent = "Uncle Bala has the floor…"; toGill();
+  let hit = null; const whole = ask(url); whole.catch(() => {});
+  try {
+    for (let i = 0; i < words.length; i++) {
+      $("bubble").append(`${i ? " " : ""}${words[i]}`); await wait(calm ? 0 : 130);
+      if (hit || !peeks.includes(i + 1)) continue;
       const r = await ask(`/api/example?words=${i + 1}`); if (r.verdict === "listening") continue;
       hit = r; $("uncle").classList.remove("chat"); const cut = $("bubble").appendChild(make("span", { textContent: " –" })); stamp(r.verdict); flap(); tune(r.verdict); shower(["🐟", "🧦", "🐟", "🎄"]);
       const line = `Heard it, ${caught(r)}`; $("heckle").textContent = `"${line}"`; speak(line); await wait(calm ? 0 : 4200); cut.remove(); $("heckle").textContent = "\"Fine. Finish.\""; $("uncle").classList.add("chat");
     }
-  }
-  $("uncle").classList.remove("chat"); const r = await whole; show(r, example, { quiet: Boolean(hit) });
-  if (hit) { $("heckle").textContent = `"${r.heckle}"`; flap(); speak(r.heckle); await wait(calm ? 0 : 1500); $("result").scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" }); }
-  btn.textContent = "↻ Make him tell it again"; btn.hidden = false;
-});
+    const r = await whole; show(r, example, { quiet: Boolean(hit) });
+    if (hit) { $("heckle").textContent = `"${r.heckle}"`; flap(); speak(r.heckle); }
+    btn.textContent = "↻ Make him tell it again"; await wait(calm ? 0 : hit ? 1500 : 2600); $("result").scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+  } finally { $("uncle").classList.remove("chat"); btn.hidden = false; }
+}
+$("example").onclick = () => busy($("example"), () => perform(example.text, { peeks: example.peeks, url: "/api/example" }));
 
 // ---------- your turn: Gill interrupts as soon as he is sure ----------
 let peeked = 0, rude = null, typing;
@@ -166,8 +168,9 @@ if (Rec) {
 
 // ---------- setting the scene ----------
 async function state() {
-  const s = await ask("/api/state"); example = s.example; thief = s.thief;
+  const s = await ask("/api/state"); example = s.example; thief = s.thief; languages = s.languages;
   for (const [id, list] of [["tellers", s.tellers], ["people", s.people]]) $(id).replaceChildren(...list.map((value) => make("option", { value })));
+  $("langs").replaceChildren(...Object.entries(languages).map(([lang, l]) => { const b = make("button", { type: "button", className: "plain", textContent: l.name, lang }); b.onclick = () => busy(b, () => perform(l.text, { url: `/api/example?lang=${lang}`, lang })); return b; }));
   $("night").hidden = !s.diary.length; $("diary").replaceChildren();
   for (const d of s.diary) li($("diary"), bold(new Date(d.at).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })), make("q", { textContent: d.line }),
     `${d.guest} is next. ${d.avoid ? `Keep ${d.teller} off "${d.avoid.title}"${d.next ? `, or it will be ${d.next.quote} by dessert` : ""}. ` : ""}${d.tell ? `Try "${d.tell.title}".` : ""}`);
