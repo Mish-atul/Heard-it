@@ -75,3 +75,17 @@ Run it once by hand, check that it worked and that "While you were out" shows on
 ## 7. Keep it alive until 7 January
 
 Judges look between 4 and 7 January. Without a card you get $1 of credit for 7 days, and then the Sprite stops. Check the balance every day. Record the video early, so there's proof even if the site goes down.
+
+## The family's Sprite
+
+The gossip game needs a second Sprite, with the same files in `/home/sprite/heard-it-next`.
+
+```bash
+fly sprites create -o atul-mishra the-family --skip-console --idle-timeout 10m
+fly sprites services register -o atul-mishra -s the-family http --port 8080 --cwd /home/sprite/heard-it-next -- sh -lc 'exec node family/server.mjs'
+fly sprites services register -o atul-mishra -s the-family evidence --port 8081
+fly sprites config update -o atul-mishra the-family --url-auth public
+fly sprites grants create gill-reads-evidence -o atul-mishra --source heard-it --target the-family/evidence
+```
+
+Gill's server needs `FAMILY_URL`, the family's public address. He reaches the evidence at `http://evidence--the-family.sprite.internal`, which works only because of the grant.

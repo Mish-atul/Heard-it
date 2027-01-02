@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A plastic trout in an ugly sweater that knows you've told that story before.">
+<title>Heard It! The fish gets bigger every time</title>
+<link rel="preload" href="/chango.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css"></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="tiny" viewBox="0 0 120 60">
+  <path d="M90 30C100 22 106 12 117 7c-4 9-5 15-4 23-1 8 0 14 4 23-11-5-17-15-27-23z" fill="#5d8a55" stroke="#1d3b26" stroke-width="2.5"/>
+  <path d="M4 32C16 8 66 2 98 28v4C68 60 18 56 4 32z" fill="#9cbf6d" stroke="#1d3b26" stroke-width="2.5"/>
+  <path d="M34 9c16-4 32-3 46 6v29c-14 9-30 11-46 7-5-13-5-28 0-42z" fill="#c3162f" stroke="#5c0716" stroke-width="2.5"/>
+  <path d="M34 22l6 6 6-6 6 6 6-6 6 6 6-6 6 6 5-5M33 37l6 6 6-6 6 6 6-6 6 6 6-6 6 6 5-5" stroke="#fff1d0" stroke-width="2.6" fill="none"/>
+  <circle cx="21" cy="25" r="5.5" fill="#fff" stroke="#1d3b26"/><circle cx="20" cy="26" r="2.6"/></symbol></svg>
+
+<div id="sky" aria-hidden="true"></div>
+<svg id="lights" viewBox="0 0 1200 60" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
+<button id="sound" type="button" aria-pressed="true">🔊 Gill is loud</button>
+
+<header>
+  <h1><span>HEARD</span> <span>IT!</span></h1>
+  <p class="sub">Gill knows you've told that story before, who had to sit through it, and how much the fish has grown.</p>
+</header>
+
+<main>
+<section class="wall" aria-live="polite">
+  <div class="plaque">
+    <svg id="gill" viewBox="0 0 580 310" role="img" aria-label="Gill, a plastic trout in an ugly sweater, screwed to a wooden plaque">
+      <defs>
+        <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f7a3d"/><stop offset=".45" stop-color="#9cbf6d"/><stop offset=".7" stop-color="#f3c9a5"/><stop offset="1" stop-color="#fbeed3"/></linearGradient>
+        <linearGradient id="fin" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d98a4b"/><stop offset="1" stop-color="#7a4a22"/></linearGradient>
+        <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></linearGradient>
+        <pattern id="wool" width="180" height="250" patternUnits="userSpaceOnUse" patternTransform="translate(158 30)"><image href="/knit.png" width="180" height="250" preserveAspectRatio="none"/></pattern>
+        <pattern id="rib" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#c3162f"/><rect width="4" height="9" fill="#8f0d22"/></pattern>
+      </defs>
+      <g id="fish">
+        <g id="tail"><path d="M462 156c34-28 48-74 98-94-14 36-18 64-16 94-2 32 2 60 16 96-50-20-64-68-98-96z" fill="url(#fin)" stroke="#2b1a0c" stroke-width="5" stroke-linejoin="round"/><path d="M486 150c22-18 34-44 54-62M490 158h42M486 164c22 18 34 44 54 62" stroke="#2b1a0c" stroke-width="3" fill="none" opacity=".45"/></g>
+        <path d="M226 62C250 22 318 14 356 42c2 14 0 26-6 36z" fill="url(#fin)" stroke="#2b1a0c" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M26 160C62 92 152 50 264 56c100 6 166 50 216 84v32c-50 36-120 78-222 78C150 250 62 218 26 160z" fill="url(#skin)" stroke="#1d3b26" stroke-width="5"/>
+        <g fill="#2f4d27" opacity=".7"><circle cx="66" cy="126" r="4"/><circle cx="146" cy="86" r="5"/><circle cx="420" cy="122" r="6"/><circle cx="446" cy="148" r="5"/><circle cx="418" cy="164" r="4"/><circle cx="440" cy="176" r="4"/></g>
+        <path d="M152 104c14 26 14 74-4 104" stroke="#1d3b26" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/>
+        <path d="M180 48c66-14 146-8 208 24 14 48 12 112-2 160-62 26-146 34-204 22-18-62-20-142-2-206z" fill="url(#wool)" stroke="#5c0716" stroke-width="5"/>
+        <path d="M180 48c66-14 146-8 208 24 14 48 12 112-2 160-62 26-146 34-204 22-18-62-20-142-2-206z" fill="url(#shade)"/>
+        <path d="M184 44c-22 66-20 150 0 214" stroke="#5c0716" stroke-width="30" fill="none" stroke-linecap="round"/><path d="M184 44c-22 66-20 150 0 214" stroke="url(#rib)" stroke-width="22" fill="none" stroke-linecap="round"/>
+        <path d="M388 72c14 48 12 112-2 160" stroke="#5c0716" stroke-width="24" fill="none" stroke-linecap="round"/><path d="M388 72c14 48 12 112-2 160" stroke="url(#rib)" stroke-width="16" fill="none" stroke-linecap="round"/>
+        <g id="flipper"><path d="M262 232c-8 28 6 52 34 66 6-20 14-32 28-42z" fill="url(#fin)" stroke="#2b1a0c" stroke-width="5" stroke-linejoin="round"/><path d="M250 200c22-10 58-4 74 12 8 18 6 36-4 52-22 6-48 4-66-8-10-18-10-38-4-56z" fill="#0b5c34" stroke="#04341d" stroke-width="5"/><path d="M252 246c20 12 46 16 68 10" stroke="#ffc425" stroke-width="9" fill="none" stroke-linecap="round"/></g>
+        <path d="M186 78c40 24 70-10 104 10s56 2 88 22" stroke="#143" stroke-width="3" fill="none"/>
+        <g class="bulbs"><circle cx="206" cy="92" r="9" fill="#ffe04a"/><circle cx="240" cy="90" r="9" fill="#5fd0ff"/><circle cx="272" cy="86" r="9" fill="#ff7ad1"/><circle cx="306" cy="98" r="9" fill="#7dff8a"/><circle cx="340" cy="102" r="9" fill="#ff9a3c"/><circle cx="368" cy="112" r="9" fill="#5fd0ff"/></g>
+        <g id="jaw"><path d="M30 164c30 14 58 16 92 8-6 30-40 36-66 18-12-8-20-16-26-26z" fill="#fbdcc0" stroke="#1d3b26" stroke-width="5" stroke-linejoin="round"/></g>
+        <path d="M24 158c30 16 64 22 100 12" stroke="#1d3b26" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <circle cx="112" cy="122" r="25" fill="#fff" stroke="#1d3b26" stroke-width="4"/><circle id="pupil" cx="112" cy="122" r="11" fill="#111"/><path id="brow" d="M82 92l58 6" stroke="#1d3b26" stroke-width="9" stroke-linecap="round"/>
+        <g id="hat"><path d="M92 74C96 30 150 4 214 26c-20 6-28 20-26 44z" fill="#d31531" stroke="#5c0716" stroke-width="5" stroke-linejoin="round"/><path d="M84 78c34-16 74-20 108-10" stroke="#fff" stroke-width="20" stroke-linecap="round" fill="none"/><circle cx="216" cy="30" r="14" fill="#fff" stroke="#d9d2c0" stroke-width="3"/></g>
+      </g>
+    </svg>
+    <i class="screw a"></i><i class="screw b"></i><p id="brass">GILL · forgets nothing · forgives less</p>
+  </div>
+  <div id="stamp" hidden></div>
+  <p id="heckle">"Go on, then. I'm not going anywhere. I'm screwed to the wall."</p>
+  <div id="uncle" hidden>
+    <svg viewBox="0 0 120 120" role="img" aria-label="Uncle Bala, in a paper hat"><path d="M14 120c4-26 24-34 46-34s42 8 46 34z" fill="#7b2fa0"/><circle cx="60" cy="62" r="33" fill="#b9794a"/><path d="M28 46l6-28 13 14 13-20 13 20 13-14 6 28c-20-9-44-9-64 0z" fill="#ffc425" stroke="#b36b00" stroke-width="2"/><circle cx="47" cy="60" r="10" fill="#fff8" stroke="#222" stroke-width="3"/><circle cx="73" cy="60" r="10" fill="#fff8" stroke="#222" stroke-width="3"/><path d="M57 60h6" stroke="#222" stroke-width="3"/><circle cx="47" cy="61" r="3.5"/><circle cx="73" cy="61" r="3.5"/><path d="M36 78c8-8 18-8 24-2 6-6 16-6 24 2-8 5-18 5-24 1-6 4-16 4-24-1z" fill="#2b2b2b"/><path id="bala" d="M52 84q8 7 16 0" stroke="#5c1a10" stroke-width="4" fill="#5c1a10" stroke-linecap="round"/></svg>
+    <p id="bubble"></p>
+  </div>
+  <button id="example" class="big huge" type="button">▶ Let Uncle Bala tell the fish story</button>
+</section>
+
+<section class="card" id="result" hidden>
+  <h2 id="title"></h2><p id="why"></p>
+  <figure id="growth" hidden><div id="sizes"></div><figcaption id="caption"></figcaption></figure>
+  <p id="forecast" hidden></p>
+  <ul id="drift"></ul>
+  <div id="finder"><div class="dish"><svg id="sonar" viewBox="-150 -150 300 300" role="img" aria-label="Fish finder: every story Gill knows, placed by how close its meaning is"></svg></div>
+    <div><h3>Gill's fish finder</h3><p>Every story Gill knows. Closer to the middle means closer in <b>meaning</b>, measured by Pinecone.</p><ol id="near"></ol><p id="meaning"></p></div></div>
+  <h3>Every telling, one row of the sweater</h3><ol id="rows"></ol>
+  <details><summary>Show me the proof</summary><ul id="proof"></ul></details>
+  <div id="tongues" hidden><p><b>Think you can get past him in another language?</b> Every telling Gill has heard is in English.</p><div class="row" id="langs"></div></div>
+  <div class="row"><button id="steal" class="big" type="button" hidden>Now let Cousin Dev steal it</button><button id="share" class="plain" type="button">Copy to embarrass someone</button><button id="split" class="plain" type="button" hidden>No, that's a different story</button></div>
+</section>
+
+<section class="card" id="you"><h2>Now you</h2><p>Tell Gill something that happened to you. Then tell him again in completely different words. If he recognises it, he won't wait for you to finish.</p>
+  <form id="form"><div class="row"><label>Who's talking<input id="teller" maxlength="40" placeholder="You" list="tellers" required></label><label>Who's listening<input id="audience" maxlength="40" placeholder="Your poor friend" list="people" required></label></div>
+  <datalist id="tellers"></datalist><datalist id="people"></datalist>
+  <label>The story<textarea id="text" maxlength="1200" rows="4" placeholder="So there I was, no petrol, right outside the police station…" required></textarea></label>
+  <p id="butt" role="status" hidden></p>
+  <div class="row"><button class="big" id="go">Tell Gill</button><button type="button" id="mic" class="plain" hidden>🎤 Put Gill on the dinner table</button></div>
+  <p id="msg" role="status"></p><p class="small" id="micnote" hidden>Gill listens while you talk and honks if he knows the story. Your browser turns the speech into text, and most browsers send the sound to their maker to do it.</p></form></section>
+
+<section class="card"><h2>Before dinner</h2><p>Find a story they <em>haven't</em> heard yet.</p><form id="ask"><div class="row"><label>Who's talking<input id="teller2" maxlength="40" value="Uncle Bala" list="tellers" required></label><label>Who's coming<input id="audience2" maxlength="40" value="Meera" list="people" required></label><label>Topic, if you have one<input id="topic" maxlength="120" placeholder="weddings, animals, travel"></label><button class="big">Save me</button></div></form><ul id="fresh"></ul></section>
+
+<section class="card" id="night" hidden><h2>While you were out</h2><p>Every night Gill's computer wakes itself up, and he gets ready for tomorrow's dinner. Nobody asks him to.</p><ul id="diary"></ul></section>
+</main>
+<footer>Gill lives on a <a href="https://fly.io/sprites">Fly.io Sprite</a>, remembers with <a href="https://www.pinecone.io">Pinecone</a> and thinks with Gemini. There are no keys on his machine, just wool. Uncle Bala's family is made up. This is a public demo, so don't tell Gill anything private.</footer>
+<script src="/app.js"></script></body></html>
